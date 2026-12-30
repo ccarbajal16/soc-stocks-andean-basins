@@ -6,7 +6,7 @@ This repository separates a runnable, deterministic implementation of the suppli
 
 - Original XLSX workbooks provide organic carbon (%) and bulk density for the 100 Torobamba and 96 Coata modeling sites. Stock values calculated at 30 cm agree with the modeling CSV targets by sample ID and coordinates: Torobamba within two-decimal rounding, Coata at numerical precision. This is covered by tests against immutable originals.
 - Each basin has 21 aligned 30 m covariates. CRS checks identify EPSG:32718 (Torobamba) and EPSG:32719 (Coata). Some legacy WKT records lack an authority code but project correctly.
-- Original historical outputs and code remain in the ignored workspace paths. They are evidence, not executable repository dependencies and not overwritten outputs.
+- Original historical outputs and code were moved to the sibling archive `/home/carlos16/Documentos/Repositorios/cos_torobamba_coata_legacy_inputs` on 2026-12-30 after checksum verification. They remain evidence, are not executable repository dependencies, and were not overwritten. The clean Git repository contains only the new workflow; the checksummed data archive supplies portable inputs for execution.
 
 ## Source limitations and deliberate choices
 

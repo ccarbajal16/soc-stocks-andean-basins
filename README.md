@@ -10,6 +10,8 @@ Requirements: Linux x86-64, Python 3.12 with `venv`, R 4.4.3, and internet acces
 
 ```bash
 make setup          # only when recreating the environments; existing environments are reused
+# Download the data archive from Zenodo, or use the local dist data archive:
+tar -xzf dist/socs-andean-basins-v1.0.0-data.tar.gz -C .
 make prepare        # read original XLSX files and extract 21 current rasters per basin
 make test           # Python, packaging and R synthetic-contract tests
 make ml-smoke       # short RF/GB run on real data; not the publication grid
@@ -24,6 +26,7 @@ make compare        # compare completed metrics with published Table 5; records 
 Equivalent direct commands:
 
 ```bash
+tar -xzf dist/socs-andean-basins-v1.0.0-data.tar.gz -C .
 PYTHONPATH=src .venv/bin/python -m socs prepare --input-root . --output-root data/derived --basin all
 PYTHONPATH=src .venv/bin/python -m socs ml --input-root data/derived --output-root outputs/ml --basin all --model all --profile full --jobs 1
 .Renv/bin/Rscript --vanilla scripts/run_spatial.R --input data/derived/torobamba --output outputs/spatial/torobamba --method all --profile full
@@ -44,7 +47,7 @@ Creates `data/derived/<basin>/`:
 | `rasters.csv` | canonical variable and absolute raster paths for this workspace |
 | `metadata.json` | basin, CRS, units, predictors and SHA-256 provenance |
 
-Original data are read from `code_python/Torobamba/data/RESULTADOS MUESTREO TOROBAMBA.xlsx` (IDs 1–100) and `code_python/Coata/data/RESULTADOS COATA ILLPA 11.03.xlsx` (IDs 1–96). Empty formatted spreadsheet rows and non-sampling records are not measurements. The original workbooks remain byte-for-byte intact. Coata bulk density cells stored as decimal-comma text are normalized. Coata organic carbon and density are read from columns D/E and Torobamba from J/L after explicit header validation.
+The clean Git repository excludes raw research folders. Extract the checksummed data archive into the repository root (or pass its extraction directory as `INPUT_ROOT=...` to `make prepare`). Original data are then read from `code_python/Torobamba/data/RESULTADOS MUESTREO TOROBAMBA.xlsx` (IDs 1–100) and `code_python/Coata/data/RESULTADOS COATA ILLPA 11.03.xlsx` (IDs 1–96). Empty formatted spreadsheet rows and non-sampling records are not measurements. The original workbooks remain byte-for-byte intact. Coata bulk density cells stored as decimal-comma text are normalized. Coata organic carbon and density are read from columns D/E and Torobamba from J/L after explicit header validation.
 
 Stock is calculated as:
 
@@ -93,7 +96,7 @@ outputs/audit/originals.sha256        original workspace integrity hashes (local
 dist/                                 release archives and release manifest (ignored by Git)
 ```
 
-`make test` verifies original stock identities/tolerances by sample ID and coordinates, finite aligned-data extraction, non-overwriting failure behavior, synthetic RF/GB training and prediction, synthetic GWR/GWRC/kriging on a tiny raster, and checksummed release packaging. Tests write only temporary directories. `pytest` warnings can be disabled with `-q`.
+`make test` runs self-contained synthetic checks in a clean checkout; when the data archive is extracted it also verifies original stock identities/tolerances by sample ID and coordinates, finite aligned-data extraction, non-overwriting failure behavior, synthetic RF/GB training and prediction, synthetic GWR/GWRC/kriging on a tiny raster, and checksummed release packaging. Tests write only temporary directories. `pytest` warnings can be disabled with `-q`. Use `SOCS_INPUT_ROOT=/path/to/extracted-data make test` to run the original-data checks without placing raw folders in the repository root.
 
 ## Differences from the article and known limits
 
@@ -102,13 +105,13 @@ dist/                                 release archives and release manifest (ign
 - The article's spatial workflow uses same-site residual interpolation whereas its ML workflow uses a 20% holdout. Their published metrics are not an apples-to-apples external comparison. Improved spatially or externally validated models belong in a separately versioned analysis, not in this historical reproduction.
 - Published R metrics for Torobamba differ from loose current CSV values and match versions stored in a legacy ZIP. This repository generates new results rather than modifying or asserting equality with either version. Any numerical comparison should use explicit tolerances and report differences.
 - Values outside physical spectral-index ranges and finite nodata sentinels exist in legacy raster layers. The extraction contract masks the declared/current invalid values and writes provenance; source-quality review is still recommended before inference.
-- The repository does not grant a license. The author must select the code and data licenses before public upload. `reproducibility/release_checklist.md` lists that and other publication decisions.
+- Code and data are released under the MIT License (see `LICENSE`). The authors still confirm data-disclosure permissions in `reproducibility/DATA_README.md` before public upload. `reproducibility/release_checklist.md` lists remaining release checks.
 
 ## GitHub and Zenodo
 
 The original workspace is not published by this implementation. To publish when authorized:
 
-1. Confirm the repository and data licenses and the data-disclosure checks in `reproducibility/DATA_README.md`.
+1. Confirm the MIT license metadata and the data-disclosure checks in `reproducibility/DATA_README.md`.
 2. Create a GitHub repository and push the feature branch through a pull request. Keep `data/`, `outputs/`, `.venv/`, `.Renv/`, and `dist/` out of Git.
 3. From a clean commit, run `make release` to produce `dist/socs-andean-basins-v1.0.0-code.tar.gz` and the separately checksummed `...-data.tar.gz` with `data-manifest.json`. Upload the data archive to Zenodo (dataset) and connect the GitHub repository to Zenodo for software releases. Use the reserved DOI in Zenodo/GitHub metadata and CITATION after creation; no DOI is fabricated here.
 4. Create a GitHub release tied to the tested commit and Zenodo software version. Cite the archived data and code DOI alongside the article.

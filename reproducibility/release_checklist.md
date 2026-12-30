@@ -1,6 +1,6 @@
 # Release checklist
 
-- [ ] Author chooses separate licenses for code and data compatible with the article and institutional policy.
+- [x] MIT License selected for code and data; license included in LICENSE, CITATION.cff and .zenodo.json.
 - [ ] Author confirms permission to publish coordinates, sampled locality fields and supplied covariate layers.
 - [ ] Author documents which historical results, if any, are included as reference outputs rather than newly reproduced runs.
 - [ ] Full runs or explicitly scoped verified runs are recorded and the README does not overstate partial execution.

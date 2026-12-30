@@ -54,11 +54,13 @@ def main() -> int:
     if not args.skip_data:
         members = data_members(root)
         create_bundle(root, members, data)
-    manifest = {"version": args.version}
+    manifest_file = dist / f"release-v{args.version}.json"
+    manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {"version": args.version}
+    manifest["version"] = args.version
     for kind, path in [("code", code), ("data", data)]:
         if path.exists():
             manifest[kind] = {"file": path.name, "bytes": path.stat().st_size, "sha256": sha256(path)}
-    (dist / f"release-v{args.version}.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    manifest_file.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(json.dumps(manifest, indent=2, sort_keys=True))
     return 0
 

@@ -13,4 +13,4 @@ Extract the archive from the repository root so the `code_python` paths align, t
 
 The covariate files are the current processed versions. Historical tables and rasters have documented differences for some Coata covariates; reproducing those historical inputs exactly is separate from executing the current pipeline. See the repository README and `reproducibility/audit.md`.
 
-The data have known institutional and location context. Before public deposit, the authors should confirm that disclosure of coordinates, village/locality fields, and covariates is authorized under their agreements and applicable data policies. No unpublished raw laboratory sheets or private metadata are added by this package.
+The data and companion code are released under the MIT License. The data have known institutional and location context. Before public deposit, the authors should confirm that disclosure of coordinates, village/locality fields, and covariates is authorized under their agreements and applicable data policies. No unpublished raw laboratory sheets or private metadata are added by this package.

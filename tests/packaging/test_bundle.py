@@ -50,12 +50,17 @@ def test_external_symlink_rejected(tmp_path):
     assert not (tmp_path/'bad.tar.gz').exists()
 
 
-def test_data_members_are_portable_relative_paths():
+def test_data_members_are_portable_relative_paths(tmp_path):
     script = Path(__file__).resolve().parents[2] / 'scripts' / 'package_release.py'
     spec = importlib.util.spec_from_file_location('package_release', script)
     obj = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(obj)
-    members = obj.data_members(script.parents[1])
+    for folder in ['Torobamba/cov_torobamba', 'Coata/cov_coata']:
+        directory = tmp_path / 'code_python' / folder
+        directory.mkdir(parents=True)
+        for index in range(21):
+            (directory / f'v{index:02d}.tif').write_bytes(b'fixture')
+    members = obj.data_members(tmp_path)
     assert len(members) > 46
     assert all(not path.is_absolute() for path in members)
     assert sum(path.suffix == '.tif' for path in members) == 42

@@ -1,4 +1,5 @@
 SHELL := /bin/bash
+INPUT_ROOT ?= .
 PYTHON := PYTHONPATH=src .venv/bin/python
 RSCRIPT := PROJ_DATA=$(CURDIR)/.Renv/share/proj .Renv/bin/Rscript --vanilla
 
@@ -8,10 +9,10 @@ setup:
 	bash scripts/setup_environment.sh
 
 prepare:
-	$(PYTHON) -m socs prepare --input-root . --output-root data/derived --basin all
+	$(PYTHON) -m socs prepare --input-root $(INPUT_ROOT) --output-root data/derived --basin all
 
 test:
-	$(PYTHON) -m pytest -q
+	SOCS_INPUT_ROOT=$(INPUT_ROOT) $(PYTHON) -m pytest -q
 	$(RSCRIPT) tests/r/test_spatial.R
 
 ml-smoke:
