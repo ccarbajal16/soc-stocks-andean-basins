@@ -22,7 +22,7 @@ def data_members(root: Path) -> list[Path]:
         Path("reproducibility/DATA_README.md"),
     ]
     for prefix in ["borde_uh", "uh_bcoata_utm"]:
-        members.extend(sorted((root / "code_python").glob(f"*/data/{prefix}.*")))
+        members.extend(path.relative_to(root) for path in sorted((root / "code_python").glob(f"*/data/{prefix}.*")))
     for folder in ["Torobamba/cov_torobamba", "Coata/cov_coata"]:
         rasters = sorted((root / "code_python" / folder).glob("*.tif"))
         if len(rasters) != 21:
