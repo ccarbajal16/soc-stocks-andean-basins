@@ -19,6 +19,8 @@ def data_members(root: Path) -> list[Path]:
         Path("code_python/Coata/data/RESULTADOS COATA ILLPA 11.03.xlsx"),
         Path("code_python/Torobamba/data/soil_table_torobamba.csv"),
         Path("code_python/Coata/data/soil_table_coata.csv"),
+        Path("code_R/Torobamba/data/soil_table_torobamba.csv"),
+        Path("code_R/Coata/data/soil_table_coata.csv"),
         Path("reproducibility/DATA_README.md"),
         Path("LICENSE"),
     ]
