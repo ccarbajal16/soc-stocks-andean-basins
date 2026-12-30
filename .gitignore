@@ -1,0 +1,22 @@
+# Original research workspace; distributed separately with a data manifest.
+/code_python/
+/code_R/
+/assets/
+/layers/
+/qgis_process/
+/revista_geoderma_regional/
+/docs/
+/.atl/
+# Local environments, generated scientific outputs, and release archives.
+/.venv/
+/.Rlibrary/
+/.cache/
+/data/
+/outputs/
+/dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.Rhistory
+.RData
