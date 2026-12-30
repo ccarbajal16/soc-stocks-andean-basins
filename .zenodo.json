@@ -1,7 +1,7 @@
 {
-  "upload_type": "dataset",
-  "title": "Supplied soil measurements, covariates, and reproducible modeling inputs for SOC stocks in Torobamba and Coata, Peru",
-  "description": "Reproducible inputs and workflow for soil organic carbon stock modeling in Torobamba and Coata, Peru, associated with Spatial prediction of soil organic carbon stocks across contrasting Andean basins, Peru (Geoderma Regional 43, 2025, e01026). The archive contains the two original soil workbooks, study-area boundaries, 21 supplied covariate rasters per basin, and integrity manifests. The companion code release implements data preparation, Random Forest, Gradient Boosting, GWR, GWRC and residual kriging. Code and data are released under the MIT License.",
+  "upload_type": "software",
+  "title": "Reproducible soil organic carbon stock modeling workflow for the Torobamba and Coata basins, Peru",
+  "description": "Python and R workflow for reproducible soil organic carbon stock modeling in the Torobamba and Coata basins, Peru. The repository implements original soil-data validation, calculation of soil organic carbon stocks from organic carbon and bulk density, deterministic covariate extraction, Random Forest, Gradient Boosting, Geographically Weighted Regression, locally compensated GWR and residual kriging, with tests, environment locks, integrity checks and documentation. It is associated with the article “Spatial prediction of soil organic carbon stocks across contrasting Andean basins, Peru” (Geoderma Regional 43, 2025, e01026) and supplements the archived dataset at doi:10.5281/zenodo.25803315. Code is released under the MIT License.",
   "version": "1.0.0",
   "creators": [
     {
@@ -25,7 +25,10 @@
     "digital soil mapping",
     "GWR",
     "machine learning",
+    "random forest",
+    "gradient boosting",
     "Andes",
+    "Peru",
     "reproducibility"
   ],
   "related_identifiers": [
@@ -33,8 +36,13 @@
       "identifier": "10.1016/j.geodrs.2025.e01026",
       "relation": "isSupplementTo",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.25803315",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
     }
   ],
-  "notes": "Code and data are released under the MIT License. Public deposit remains subject to confirmation of disclosure permissions by the authors.",
+  "notes": "Companion dataset: https://doi.org/10.5281/zenodo.25803315. Code is released under the MIT License.",
   "license": "mit"
 }
