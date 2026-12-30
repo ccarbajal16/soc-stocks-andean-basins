@@ -20,6 +20,7 @@ def data_members(root: Path) -> list[Path]:
         Path("code_python/Torobamba/data/soil_table_torobamba.csv"),
         Path("code_python/Coata/data/soil_table_coata.csv"),
         Path("reproducibility/DATA_README.md"),
+        Path("LICENSE"),
     ]
     for prefix in ["borde_uh", "uh_bcoata_utm"]:
         members.extend(path.relative_to(root) for path in sorted((root / "code_python").glob(f"*/data/{prefix}.*")))
