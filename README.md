@@ -4,6 +4,12 @@ Reproducible Python and R workflow for the Torobamba and Coata modeling data ass
 
 **Status:** the repository is a fresh, versioned implementation from the supplied inputs. It computes stocks from measured organic carbon and bulk density, prepares deterministic covariate tables, runs the historical Random Forest (RF), Gradient Boosting (GB), Geographically Weighted Regression (GWR), locally compensated GWRC, and residual-kriging workflows, and writes isolated outputs with machine-readable provenance. The original research files are never modified.
 
+## Verified scope
+
+A clean Git clone with the data archive extracted into its root was checked end to end for preparation of both basins, the four Python original-data checks plus packaging checks (8 passed), and real tabular GWR/GWRC fits for Torobamba and Coata. The derived `sites.csv` and `covariates.csv` files are byte-identical to those used for the completed full RF/GB grid runs, and the tabular spatial metrics match. Thus the data preparation, full RF/GB modeling, and spatial tabular results are verified from the distributable repository and data archive.
+
+The full-resolution real-scale R raster path is implemented and covered by the synthetic GeoTIFF tests (both spatial methods, residual kriging, masking and overwrite protection), but a complete real-scale raster run was not carried through in the authoring session. It is designed for bounded-memory block execution with `--block-rows`; adequate CPU time and RAM are still required, especially for residual kriging over millions of cells. High core counts do not automatically parallelize the R loops. Record elapsed time and memory when running `make spatial-torobamba` / `make spatial-coata` on the target hardware before claiming full-scale raster completion.
+
 ## Quick start
 
 Requirements: Linux x86-64, Python 3.12 with `venv`, R 4.4.3, and internet access for initial dependency installation. Python and R libraries stay inside the repository (`.venv`, `.Renv`) and require no administrator access.
