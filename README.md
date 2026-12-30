@@ -12,7 +12,7 @@ The full-resolution real-scale R raster path is implemented and covered by the s
 
 ## Using the data archive from Zenodo
 
-Raw data and large raster inputs are intentionally absent from Git. Version 1.0.0 is distributed as `socs-andean-basins-v1.0.0-data.tar.gz` with the Zenodo dataset record. The repository release archives are local/generated and are not committed to Git; GitHub users should obtain the dataset from Zenodo. The version 1.0.0 dataset is archived at **[https://doi.org/10.5281/zenodo.25803315](https://doi.org/10.5281/zenodo.25803315)**.
+Raw data and large raster inputs are intentionally absent from Git. Version 1.0.0 is distributed as `socs-andean-basins-v1.0.0-data.tar.gz` with the Zenodo dataset record. The repository release archives are local/generated and are not committed to Git; GitHub users should obtain the dataset from Zenodo. The version 1.0.0 dataset is archived at **[https://doi.org/10.5281/zenodo.25803315](https://doi.org/10.5281/zenodo.25803315)**. The archived software release is available at **[https://doi.org/10.5281/zenodo.25804941](https://doi.org/10.5281/zenodo.25804941)**.
 
 From a fresh clone of this repository:
 
@@ -149,8 +149,8 @@ dist/                                 release archives and release manifest (ign
 
 ## GitHub and Zenodo
 
-The code workflow is published at **https://github.com/ccarbajal16/soc-stocks-andean-basins** on the `main` branch. The version 1.0.0 dataset is archived at **https://doi.org/10.5281/zenodo.25803315**.
+The code workflow is published at **https://github.com/ccarbajal16/soc-stocks-andean-basins** on the `main` branch. The archived software release has DOI **https://doi.org/10.5281/zenodo.25804941**. The version 1.0.0 dataset has DOI **https://doi.org/10.5281/zenodo.25803315**.
 
-Raw inputs, derived tables, outputs, environments and release archives remain outside Git. To recreate release artifacts from a clean commit where raw inputs are available, run `make release`; this writes the checksummed code and data archives and updates `dist/release-v1.0.0.json`. To archive the software through Zenodo's GitHub integration, connect the repository, create a GitHub release tied to the tested commit, and then add the assigned software DOI to `CITATION.cff` and `.zenodo.json`. The software DOI is not yet assigned; cite the archived data DOI and the article alongside it.
+Raw inputs, derived tables, outputs, environments and release archives remain outside Git. To recreate release artifacts from a clean commit where raw inputs are available, run `make release`; this writes the checksummed code and data archives and updates `dist/release-v1.0.0.json`. To archive the software through Zenodo's GitHub integration, connect the repository, create a GitHub release tied to the tested commit, and then add the assigned software DOI to `CITATION.cff` and `.zenodo.json`. Cite the archived software DOI, the archived data DOI and the article together.
 
 Environment and dependency details are in `requirements.lock.txt`, `environment/r-environment.yml`, `environment/r-packages.csv`, and `reproducibility/audit.md`.

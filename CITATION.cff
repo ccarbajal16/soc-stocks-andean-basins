@@ -3,6 +3,9 @@ message: "If you use these data or code, cite the associated article and the arc
 title: "Reproducible soil organic carbon stock modeling in the Torobamba and Coata basins, Peru"
 version: 1.0.0
 license: MIT
+doi: "10.5281/zenodo.25804941"
+url: "https://doi.org/10.5281/zenodo.25804941"
+repository-code: "https://github.com/ccarbajal16/soc-stocks-andean-basins"
 type: software
 authors:
   - family-names: Carbajal
@@ -23,6 +26,21 @@ keywords:
   - Peru
   - reproducibility
 references:
+  - type: data
+    title: "Soil organic carbon stock modeling data for Torobamba and Coata basins, Peru"
+    authors:
+      - family-names: Carbajal
+        given-names: Carlos
+      - family-names: Tumbalobos-Dextre
+        given-names: Merely
+      - family-names: Condori-Ataupillco
+        given-names: Tatiana
+      - family-names: Cuellar-Condori
+        given-names: Nestor
+      - family-names: Gavilan
+        given-names: Carla
+    doi: "10.5281/zenodo.25803315"
+    version: 1.0.0
   - type: article
     title: "Spatial prediction of soil organic carbon stocks across contrasting Andean basins, Peru"
     authors:
