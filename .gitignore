@@ -10,6 +10,8 @@
 # Local environments, generated scientific outputs, and release archives.
 /.venv/
 /.Rlibrary/
+/.Renv/
+/.tools/
 /.cache/
 /data/
 /outputs/

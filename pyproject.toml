@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=75,<76"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "socs-andean-basins"
+version = "1.0.0"
+description = "Reproducible SOC stock modeling for Torobamba and Coata, Peru"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy==1.26.4",
+  "pandas==2.2.3",
+  "scipy==1.14.1",
+  "scikit-learn==1.5.2",
+  "statsmodels==0.14.4",
+  "rasterio==1.4.3",
+  "geopandas==1.0.1",
+  "openpyxl==3.1.5",
+  "matplotlib==3.9.2",
+  "joblib==1.6.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python", "tests/packaging"]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::PendingDeprecationWarning",
+  "ignore:.*valid feature names.*:UserWarning",
+]

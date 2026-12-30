@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use these data or code, cite the associated article and the archived Zenodo deposit once its DOI is assigned."
+title: "Reproducible soil organic carbon stock modeling in the Torobamba and Coata basins, Peru"
+version: 1.0.0
+type: software
+authors:
+  - family-names: Carbajal
+    given-names: Carlos
+  - family-names: Tumbalobos-Dextre
+    given-names: Merely
+  - family-names: Condori-Ataupillco
+    given-names: Tatiana
+  - family-names: Cuellar-Condori
+    given-names: Nestor
+  - family-names: Gavilan
+    given-names: Carla
+keywords:
+  - soil organic carbon
+  - digital soil mapping
+  - GWR
+  - machine learning
+  - Peru
+  - reproducibility
+references:
+  - type: article
+    title: "Spatial prediction of soil organic carbon stocks across contrasting Andean basins, Peru"
+    authors:
+      - family-names: Carbajal
+        given-names: Carlos
+      - family-names: Tumbalobos-Dextre
+        given-names: Merely
+      - family-names: Condori-Ataupillco
+        given-names: Tatiana
+      - family-names: Cuellar-Condori
+        given-names: Nestor
+      - family-names: Gavilan
+        given-names: Carla
+    journal: "Geoderma Regional"
+    volume: 43
+    start: e01026
+    year: 2025
+    doi: "10.1016/j.geodrs.2025.e01026"

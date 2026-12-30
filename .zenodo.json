@@ -1,0 +1,18 @@
+{
+  "upload_type": "dataset",
+  "title": "Supplied soil measurements, covariates, and reproducible modeling inputs for SOC stocks in Torobamba and Coata, Peru",
+  "description": "Reproducible inputs and environment for the modeling workflow associated with Spatial prediction of soil organic carbon stocks across contrasting Andean basins, Peru (Geoderma Regional 43, 2025, e01026). The archive contains the two original soil workbooks, study-area boundaries, 21 supplied covariate rasters per basin, and integrity manifests. The companion code release implements data preparation, Random Forest, Gradient Boosting, GWR, GWRC and residual kriging. Authors must choose the final deposit license and confirm disclosure permissions before publication.",
+  "version": "1.0.0",
+  "creators": [
+    {"name": "Carbajal, Carlos"},
+    {"name": "Tumbalobos-Dextre, Merely"},
+    {"name": "Condori-Ataupillco, Tatiana"},
+    {"name": "Cuellar-Condori, Nestor"},
+    {"name": "Gavilan, Carla"}
+  ],
+  "keywords": ["soil organic carbon", "digital soil mapping", "GWR", "machine learning", "Andes", "reproducibility"],
+  "related_identifiers": [
+    {"identifier": "10.1016/j.geodrs.2025.e01026", "relation": "isSupplementTo", "resource_type": "publication-article"}
+  ],
+  "notes": "No software or data license is granted by this metadata file. Set the license field only after an author decision."
+}
