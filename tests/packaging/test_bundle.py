@@ -64,3 +64,24 @@ def test_data_members_are_portable_relative_paths(tmp_path):
     assert len(members) > 46
     assert all(not path.is_absolute() for path in members)
     assert sum(path.suffix == '.tif' for path in members) == 42
+
+
+def test_verify_data_detects_changes_and_accepts_intact_archive(tmp_path):
+    script = Path(__file__).resolve().parents[2] / 'scripts' / 'verify_data.py'
+    spec = importlib.util.spec_from_file_location('verify_data', script)
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    bundle_module = module()
+    source = tmp_path / 'source'
+    source.mkdir()
+    (source / 'sample.csv').write_text('id,value\n1,3\n')
+    archive = tmp_path / 'data.tar.gz'
+    bundle_module.create_bundle(source, [Path('sample.csv')], archive)
+    extracted = tmp_path / 'extracted'
+    extracted.mkdir()
+    with tarfile.open(archive) as bundle:
+        bundle.extractall(extracted, filter='data')
+    assert verifier.verify(extracted, extracted / 'data-manifest.json') == []
+    (extracted / 'sample.csv').write_text('Xd,value\n1,3\n')
+    errors = verifier.verify(extracted, extracted / 'data-manifest.json')
+    assert len(errors) == 1 and 'SHA-256 mismatch: sample.csv' in errors[0]

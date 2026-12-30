@@ -8,6 +8,9 @@ RSCRIPT := PROJ_DATA=$(CURDIR)/.Renv/share/proj .Renv/bin/Rscript --vanilla
 setup:
 	bash scripts/setup_environment.sh
 
+verify-data:
+	.venv/bin/python scripts/verify_data.py --root .
+
 prepare:
 	$(PYTHON) -m socs prepare --input-root $(INPUT_ROOT) --output-root data/derived --basin all
 

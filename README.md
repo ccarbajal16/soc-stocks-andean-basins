@@ -10,14 +10,48 @@ A clean Git clone with the data archive extracted into its root was checked end 
 
 The full-resolution real-scale R raster path is implemented and covered by the synthetic GeoTIFF tests (both spatial methods, residual kriging, masking and overwrite protection), but a complete real-scale raster run was not carried through in the authoring session. It is designed for bounded-memory block execution with `--block-rows`; adequate CPU time and RAM are still required, especially for residual kriging over millions of cells. High core counts do not automatically parallelize the R loops. Record elapsed time and memory when running `make spatial-torobamba` / `make spatial-coata` on the target hardware before claiming full-scale raster completion.
 
+## Using the data archive from Zenodo
+
+Raw data and large raster inputs are intentionally absent from Git. Version 1.0.0 is distributed as `socs-andean-basins-v1.0.0-data.tar.gz` with the Zenodo dataset record. The repository release archives are local/generated and are not committed to Git; GitHub users should obtain the dataset from Zenodo. The Zenodo DOI is not yet reserved in this repository; the DOI shown on the deposit record is the authoritative one once the authors publish it.
+
+From a fresh clone of this repository:
+
+```bash
+# Download the dataset file from its Zenodo record, then verify this v1.0.0 checksum:
+printf '%s  %s\n' \
+  'f1bb6215732cd8443abea172b988b12a549ea45e6710aab419318644a73e71ac' \
+  'socs-andean-basins-v1.0.0-data.tar.gz' | sha256sum -c -
+
+# Extract the 61 files into the repository root and validate their internal manifest:
+tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C .
+.venv/bin/python scripts/verify_data.py --root .
+
+# Create environments if not already present, then prepare both basins:
+make setup
+make prepare
+make test
+```
+
+To keep raw folders outside the repository instead, extract elsewhere and pass its path:
+
+```bash
+mkdir -p /path/to/socs-data
+tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C /path/to/socs-data
+.venv/bin/python scripts/verify_data.py --root /path/to/socs-data
+make prepare INPUT_ROOT=/path/to/socs-data
+SOCS_INPUT_ROOT=/path/to/socs-data make test
+```
+
+The extraction creates `code_python/` (soil workbooks, boundaries and 21 covariate rasters per basin) and historical stock tables under `code_R/`; these paths are git-ignored. `data-manifest.json` records every member's size and SHA-256, checked by `scripts/verify_data.py` (or `make verify-data` after in-place extraction). Generated tables and runs go to `data/derived/` and `outputs/`, also ignored by Git. To recreate version 1.0.0 artifacts from a clean commit where the raw inputs are available, run `make release`; this produces the checksummed code and data archives and updates `dist/release-v1.0.0.json`.
+
 ## Quick start
 
 Requirements: Linux x86-64, Python 3.12 with `venv`, R 4.4.3, and internet access for initial dependency installation. Python and R libraries stay inside the repository (`.venv`, `.Renv`) and require no administrator access.
 
 ```bash
 make setup          # only when recreating the environments; existing environments are reused
-# Download the data archive from Zenodo, or use the local dist data archive:
-tar -xzf dist/socs-andean-basins-v1.0.0-data.tar.gz -C .
+# Downloaded from the Zenodo record (local maintainers can use the matching dist archive):
+tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C .
 make prepare        # read original XLSX files and extract 21 current rasters per basin
 make test           # Python, packaging and R synthetic-contract tests
 make ml-smoke       # short RF/GB run on real data; not the publication grid
@@ -32,7 +66,7 @@ make compare        # compare completed metrics with published Table 5; records 
 Equivalent direct commands:
 
 ```bash
-tar -xzf dist/socs-andean-basins-v1.0.0-data.tar.gz -C .
+tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C .
 PYTHONPATH=src .venv/bin/python -m socs prepare --input-root . --output-root data/derived --basin all
 PYTHONPATH=src .venv/bin/python -m socs ml --input-root data/derived --output-root outputs/ml --basin all --model all --profile full --jobs 1
 .Renv/bin/Rscript --vanilla scripts/run_spatial.R --input data/derived/torobamba --output outputs/spatial/torobamba --method all --profile full
