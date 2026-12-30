@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these data or code, cite the associated article and the archived Zenodo deposit once its DOI is assigned."
+message: "If you use these data or code, cite the associated article, the archived software release and the archived dataset."
 title: "Reproducible soil organic carbon stock modeling in the Torobamba and Coata basins, Peru"
 version: 1.0.0
 license: MIT
