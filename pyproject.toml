@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "socs-andean-basins"
-version = "1.0.0"
+version = "1.0.1"
 description = "Reproducible SOC stock modeling for Torobamba and Coata, Peru"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

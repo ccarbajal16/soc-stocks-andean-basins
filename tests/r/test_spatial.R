@@ -4,7 +4,7 @@ local({
   dir.create(scratch)
   on.exit(unlink(scratch, recursive = TRUE), add = TRUE)
   runner <- normalizePath("scripts/run_spatial.R", mustWork = FALSE)
-  rscript <- file.path(R.home("bin"), "Rscript")
+  rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
   invoke <- function(args) {
     out <- file.path(scratch, "stdout"); err <- file.path(scratch, "stderr")
     status <- system2(rscript, c("--vanilla", shQuote(runner), shQuote(args)), stdout = out, stderr = err)
@@ -48,7 +48,7 @@ local({
   st_write(st_sf(geometry = st_sfc(st_polygon(list(rbind(c(2.75,2.75),c(7.25,2.75),c(7.25,7.25),c(2.75,7.25),c(2.75,2.75)))), crs = 32719)), boundary, quiet = TRUE)
   writeLines(toJSON(list(schema_version = 1, basin = "coata", epsg = 32719, target = "SOCS_Mg_ha", predictors = names, boundary_path = normalizePath(boundary)), auto_unbox = TRUE), file.path(input, "metadata.json"))
   runner <- normalizePath("scripts/run_spatial.R")
-  rscript <- if (file.exists(".Renv/bin/Rscript")) normalizePath(".Renv/bin/Rscript") else file.path(R.home("bin"), "Rscript")
+  rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
   out_root <- file.path(scratch, "outputs")
   result <- system2(rscript, c("--vanilla", shQuote(runner), "--input", shQuote(input), "--output", shQuote(file.path(out_root, "run")), "--method", "all", "--profile", "smoke", "--block-rows", "5"), stdout = TRUE, stderr = TRUE)
   status <- attr(result, "status"); if (is.null(status)) status <- 0L

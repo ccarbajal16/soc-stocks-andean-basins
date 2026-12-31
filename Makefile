@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 INPUT_ROOT ?= .
 PYTHON := PYTHONPATH=src .venv/bin/python
-RSCRIPT := PROJ_DATA=$(CURDIR)/.Renv/share/proj .Renv/bin/Rscript --vanilla
+RSCRIPT := PROJ_DATA="$(CURDIR)/.Renv/share/proj" .Renv/bin/Rscript --vanilla
 
 .PHONY: setup prepare test ml-smoke ml-full spatial-smoke spatial-tables spatial-torobamba spatial-coata compare clean-generated release
 
@@ -9,13 +9,13 @@ setup:
 	bash scripts/setup_environment.sh
 
 verify-data:
-	.venv/bin/python scripts/verify_data.py --root .
+	.venv/bin/python scripts/verify_data.py --root "$(INPUT_ROOT)"
 
 prepare:
-	$(PYTHON) -m socs prepare --input-root $(INPUT_ROOT) --output-root data/derived --basin all
+	$(PYTHON) -m socs prepare --input-root "$(INPUT_ROOT)" --output-root data/derived --basin all
 
 test:
-	SOCS_INPUT_ROOT=$(INPUT_ROOT) $(PYTHON) -m pytest -q
+	SOCS_INPUT_ROOT="$(INPUT_ROOT)" $(PYTHON) -m pytest -q
 	$(RSCRIPT) tests/r/test_spatial.R
 
 ml-smoke:
@@ -41,4 +41,4 @@ compare:
 	.venv/bin/python scripts/compare_results.py
 
 release:
-	.venv/bin/python scripts/package_release.py --root . --version 1.0.0
+	.venv/bin/python scripts/package_release.py --root . --version 1.0.1 --skip-data

@@ -6,7 +6,7 @@ for (package in names(package_versions)) {
     message(package, " ", package_versions[[package]], " already installed")
     next
   }
-  filename <- sprintf("%s_%s.tar.gz", package, package_versions[[package]])
+  filename <- package_filenames[[package]]
   urls <- c(
     sprintf("https://cloud.r-project.org/src/contrib/%s", filename),
     sprintf("https://cloud.r-project.org/src/contrib/Archive/%s/%s", package, filename)

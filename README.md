@@ -6,75 +6,137 @@ Reproducible Python and R workflow for the Torobamba and Coata modeling data ass
 
 ## Verified scope
 
-A clean Git clone with the data archive extracted into its root was checked end to end for preparation of both basins, the four Python original-data checks plus packaging checks (8 passed), and real tabular GWR/GWRC fits for Torobamba and Coata. The derived `sites.csv` and `covariates.csv` files are byte-identical to those used for the completed full RF/GB grid runs, and the tabular spatial metrics match. Thus the data preparation, full RF/GB modeling, and spatial tabular results are verified from the distributable repository and data archive.
+For the archived v1.0.0 release, a clean Git clone with the data archive extracted into its root was checked end to end for preparation of both basins, the four Python original-data checks plus packaging checks (8 passed), and real tabular GWR/GWRC fits for Torobamba and Coata. The derived `sites.csv` and `covariates.csv` files are byte-identical to those used for the completed full RF/GB grid runs, and the tabular spatial metrics match. Thus the data preparation, full RF/GB modeling, and spatial tabular results are verified from the distributable repository and data archive.
 
 The full-resolution real-scale R raster path is implemented and covered by the synthetic GeoTIFF tests (both spatial methods, residual kriging, masking and overwrite protection), but a complete real-scale raster run was not carried through in the authoring session. It is designed for bounded-memory block execution with `--block-rows`; adequate CPU time and RAM are still required, especially for residual kriging over millions of cells. High core counts do not automatically parallelize the R loops. Record elapsed time and memory when running `make spatial-torobamba` / `make spatial-coata` on the target hardware before claiming full-scale raster completion.
 
+## Platform support and reproducibility
+
+Version 1.0.1 adds a shell-independent workflow for native Linux, Windows and macOS.
+The historical Linux x86-64 environment (Python 3.12; R 4.4.3) remains the reference
+for numerical reproduction of v1.0.0. On native platforms, package builds, R versions,
+BLAS, GDAL, GEOS and PROJ can differ, so do not assume bit-for-bit identical maps or scores.
+The portable route installs Python from the pinned requirements (Intel macOS uses a
+compatible pyproj version) and native R packages from CRAN, recording the actual R versions.
+
+| Native runner | Python 3.12 synthetic tests | R synthetic spatial tests | Original Zenodo data checks |
+|---|---|---|---|
+| Ubuntu 24.04 x86-64 | 14 passed | Passed | 17 passed |
+| Windows Server 2025 x86-64 | 14 passed | Passed | 17 passed |
+| macOS 15 Apple Silicon | 14 passed | Passed | Not run |
+| macOS 15 Intel | 14 passed | Passed | Not run |
+
+All six jobs in the [cross-platform CI run](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/runs/52881363246) passed for commit `02ebe8b`. On each native runner the three original-data Python tests are intentionally skipped when the archive is absent; the independent Linux and Windows jobs verify the exact Zenodo archive checksum and manifest, prepare both basins, and pass all 17 Python tests without skips. R checks include synthetic GWR, GWRC, residual kriging and overwrite protection. These results establish native installation and test execution on the listed targets, not full-scale raster or numerical reproduction on all operating systems. See the [latest workflow results](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml) for subsequent changes.
+
 ## Using the data archive from Zenodo
 
-Raw data and large raster inputs are intentionally absent from Git. Version 1.0.0 is distributed as `socs-andean-basins-v1.0.0-data.tar.gz` with the Zenodo dataset record. The repository release archives are local/generated and are not committed to Git; GitHub users should obtain the dataset from Zenodo. The version 1.0.0 dataset is archived at **[https://doi.org/10.5281/zenodo.25803315](https://doi.org/10.5281/zenodo.25803315)**. The archived software release is available at **[https://doi.org/10.5281/zenodo.25804941](https://doi.org/10.5281/zenodo.25804941)**.
+Raw data and large raster inputs are intentionally absent from Git. Download
+**[socs-andean-basins-v1.0.0-data.tar.gz (309.6 MB)](https://doi.org/10.5281/zenodo.25803315)**
+from the public versioned dataset record. The historical
+[software v1.0.0](https://doi.org/10.5281/zenodo.25804941) is archived separately.
+Version 1.0.1 uses the same unmodified data archive. A separate new software DOI
+will be assigned only after a new release is archived.
 
-From a fresh clone of this repository:
+SHA-256: `f1bb6215732cd8443abea172b988b12a549ea45e6710aab419318644a73e71ac`.
+
+Use Python 3.12 to verify and extract the archive into a **fresh** data directory.
+The helper verifies the archive SHA-256 and the internal manifest, and refuses
+to overwrite existing data. The default `data/raw` is ignored by Git and avoids
+overwriting files already tracked in the repository (including its license).
+
+## Quick start (native Windows, macOS and Linux)
+
+Install **Python 3.12** and native **R 4.4.3 or newer**. Make sure Python and
+`Rscript` are discoverable on PATH. Internet access and storage for the archive,
+uncompressed data, libraries and output rasters are required. On Windows or
+macOS, CRAN binaries are preferred; source installation may require Rtools on
+Windows or Xcode command-line tools and Fortran on macOS. On Linux, native R
+packages may require GDAL, GEOS, PROJ, UDUNITS2, GSL and compiler development
+libraries. If these requirements are unavailable, use the reference Linux
+route below. Keep environments local to each machine; do not copy `.venv` or
+`.Rlibrary` across operating systems or R versions.
+
+**Windows PowerShell** (from the cloned repository):
+
+```powershell
+py -3.12 scripts/workflow.py setup
+py -3.12 scripts/workflow.py extract-data --archive "C:/path/to/socs-andean-basins-v1.0.0-data.tar.gz"
+py -3.12 scripts/workflow.py prepare
+py -3.12 scripts/workflow.py test
+py -3.12 scripts/workflow.py ml-smoke
+py -3.12 scripts/workflow.py spatial-smoke
+```
+
+If R is not on PATH, supply its executable explicitly, for example:
+`py -3.12 scripts/workflow.py setup-r --rscript "C:/Program Files/R/R-4.4.3/bin/Rscript.exe"`.
+Use `--rscript` on subsequent R commands or set the environment variable
+`SOCS_RSCRIPT` to that executable. The Python launcher used here is optional
+if the `python` command already selects Python 3.12.
+
+**macOS and Linux** (from the cloned repository, with Python 3.12 installed):
 
 ```bash
-# Download the dataset file from its Zenodo record, then verify this v1.0.0 checksum:
-printf '%s  %s\n' \
-  'f1bb6215732cd8443abea172b988b12a549ea45e6710aab419318644a73e71ac' \
-  'socs-andean-basins-v1.0.0-data.tar.gz' | sha256sum -c -
+python3.12 scripts/workflow.py setup
+python3.12 scripts/workflow.py extract-data --archive "/path/to/socs-andean-basins-v1.0.0-data.tar.gz"
+python3.12 scripts/workflow.py prepare
+python3.12 scripts/workflow.py test
+python3.12 scripts/workflow.py ml-smoke
+python3.12 scripts/workflow.py spatial-smoke
+```
 
-# Extract the 61 files into the repository root and validate their internal manifest:
-tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C .
-.venv/bin/python scripts/verify_data.py --root .
+The launcher creates `.venv` and `.Rlibrary`, and runs the same model entry
+points as the original Makefile, without requiring Bash, GNU Make or activation
+of a virtual environment. `setup-python`, `setup-r`, `test-python` and `test-r`
+can be run separately. The native R route records installed package versions
+and session info in `.Rlibrary`; the model run manifests retain environment
+provenance. The native R route does not promise the exact Linux package lock.
 
-# Create environments if not already present, then prepare both basins:
+Once these smoke tests pass, use the same launcher with the following commands
+(substitute `py -3.12` on Windows):
+
+```bash
+python3.12 scripts/workflow.py ml-full
+python3.12 scripts/workflow.py spatial-tables
+python3.12 scripts/workflow.py spatial-torobamba
+python3.12 scripts/workflow.py spatial-coata
+python3.12 scripts/workflow.py compare
+```
+
+For data extracted outside the repository, use `--input-root "/path/to/socs-data"`
+with `extract-data`, `verify-data`, `prepare` and `test`. Existing extracted data
+can be checked with `verify-data`. Derived contracts contain **absolute local
+paths** to the rasters and boundary, so regenerate them after moving a checkout
+or switching computers. Generated tables and outputs are excluded from Git.
+
+## Reference Linux x86-64 environment
+
+The original pinned Linux environment remains available for reproduction.
+Windows users with WSL2 can run this route inside an x86-64 Linux environment;
+it is not a native Windows test.
+
+```bash
 make setup
-make prepare
-make test
-```
-
-To keep raw folders outside the repository instead, extract elsewhere and pass its path:
-
-```bash
-mkdir -p /path/to/socs-data
-tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C /path/to/socs-data
-.venv/bin/python scripts/verify_data.py --root /path/to/socs-data
-make prepare INPUT_ROOT=/path/to/socs-data
-SOCS_INPUT_ROOT=/path/to/socs-data make test
-```
-
-The extraction creates `code_python/` (soil workbooks, boundaries and 21 covariate rasters per basin) and historical stock tables under `code_R/`; these paths are git-ignored. `data-manifest.json` records every member's size and SHA-256, checked by `scripts/verify_data.py` (or `make verify-data` after in-place extraction). Generated tables and runs go to `data/derived/` and `outputs/`, also ignored by Git. To recreate version 1.0.0 artifacts from a clean commit where the raw inputs are available, run `make release`; this produces the checksummed code and data archives and updates `dist/release-v1.0.0.json`.
-
-## Quick start
-
-Requirements: Linux x86-64, Python 3.12 with `venv`, R 4.4.3, and internet access for initial dependency installation. Python and R libraries stay inside the repository (`.venv`, `.Renv`) and require no administrator access.
-
-```bash
-make setup          # only when recreating the environments; existing environments are reused
-# Downloaded from the Zenodo record (local maintainers can use the matching dist archive):
-tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C .
-make prepare        # read original XLSX files and extract 21 current rasters per basin
-make test           # Python, packaging and R synthetic-contract tests
-make ml-smoke       # short RF/GB run on real data; not the publication grid
-make spatial-smoke  # tiny synthetic spatial contract and overfit sanity checks
-make ml-full        # complete RF/GB historical grids on real data
-make spatial-tables  # fast site fits, metrics and diagnostics without full-resolution rasters
+python3 scripts/workflow.py extract-data --archive "/path/to/socs-andean-basins-v1.0.0-data.tar.gz"
+make prepare INPUT_ROOT=data/raw
+make test INPUT_ROOT=data/raw
+make ml-smoke
+make ml-full
+make spatial-smoke
+make spatial-tables
 make spatial-torobamba
 make spatial-coata
-make compare        # compare completed metrics with published Table 5; records missing runs
+make compare
 ```
 
-Equivalent direct commands:
+The Makefile can also use the original in-place layout (`INPUT_ROOT=.`) from
+previous installations; for a fresh checkout prefer `data/raw`.
 
-```bash
-tar -xzf /path/to/socs-andean-basins-v1.0.0-data.tar.gz -C .
-PYTHONPATH=src .venv/bin/python -m socs prepare --input-root . --output-root data/derived --basin all
-PYTHONPATH=src .venv/bin/python -m socs ml --input-root data/derived --output-root outputs/ml --basin all --model all --profile full --jobs 1
-.Renv/bin/Rscript --vanilla scripts/run_spatial.R --input data/derived/torobamba --output outputs/spatial/torobamba --method all --profile full
-.Renv/bin/Rscript --vanilla scripts/run_spatial.R --input data/derived/coata --output outputs/spatial/coata --method all --profile full
-.Renv/bin/Rscript --vanilla scripts/run_spatial.R --input data/derived/torobamba --output outputs/spatial-tables/torobamba --method all --profile full --skip-raster
-```
-
-The full R raster predictions evaluate every valid 30 m cell and can take substantially longer than the synthetic test or tabulated fits. Use `--skip-raster` for site-level checks; use the default full raster path for map generation. `--block-rows` bounds memory without changing the model. Start with a fresh output directory; completed run directories are never overwritten. To rerun, choose another `--output-root`/`--output`.
+The full R raster predictions evaluate every valid 30 m cell and can take
+substantially longer than synthetic or tabular fits. Use `spatial-tables`
+(or `--skip-raster` in the direct R script) for site-level diagnostics;
+`--block-rows` bounds memory without changing the model. Completed run directories
+are never overwritten. To rerun, choose a new direct `--output-root` / `--output`
+or move previous generated outputs, not the original data.
 
 ## Inputs and sampling universe
 
@@ -87,7 +149,7 @@ Creates `data/derived/<basin>/`:
 | `rasters.csv` | canonical variable and absolute raster paths for this workspace |
 | `metadata.json` | basin, CRS, units, predictors and SHA-256 provenance |
 
-The clean Git repository excludes raw research folders. Extract the checksummed data archive into the repository root (or pass its extraction directory as `INPUT_ROOT=...` to `make prepare`). Original data are then read from `code_python/Torobamba/data/RESULTADOS MUESTREO TOROBAMBA.xlsx` (IDs 1–100) and `code_python/Coata/data/RESULTADOS COATA ILLPA 11.03.xlsx` (IDs 1–96). Empty formatted spreadsheet rows and non-sampling records are not measurements. The original workbooks remain byte-for-byte intact. Coata bulk density cells stored as decimal-comma text are normalized. Coata organic carbon and density are read from columns D/E and Torobamba from J/L after explicit header validation.
+The clean Git repository excludes raw research folders. Extract the checksummed data archive into `data/raw` (or choose an external directory with `--input-root` for the portable launcher or `INPUT_ROOT=...` for Make). Original data are then read from `code_python/Torobamba/data/RESULTADOS MUESTREO TOROBAMBA.xlsx` (IDs 1–100) and `code_python/Coata/data/RESULTADOS COATA ILLPA 11.03.xlsx` (IDs 1–96). Empty formatted spreadsheet rows and non-sampling records are not measurements. The original workbooks remain byte-for-byte intact. Coata bulk density cells stored as decimal-comma text are normalized. Coata organic carbon and density are read from columns D/E and Torobamba from J/L after explicit header validation.
 
 Stock is calculated as:
 
@@ -136,7 +198,7 @@ outputs/audit/originals.sha256        original workspace integrity hashes (local
 dist/                                 release archives and release manifest (ignored by Git)
 ```
 
-`make test` runs self-contained synthetic checks in a clean checkout; when the data archive is extracted it also verifies original stock identities/tolerances by sample ID and coordinates, finite aligned-data extraction, non-overwriting failure behavior, synthetic RF/GB training and prediction, synthetic GWR/GWRC/kriging on a tiny raster, and checksummed release packaging. Tests write only temporary directories. `pytest` warnings can be disabled with `-q`. Use `SOCS_INPUT_ROOT=/path/to/extracted-data make test` to run the original-data checks without placing raw folders in the repository root.
+`python scripts/workflow.py test` (or `make test` on reference Linux) runs self-contained synthetic checks in a clean checkout; when the data archive is extracted it also verifies original stock identities/tolerances by sample ID and coordinates, finite aligned-data extraction, non-overwriting failure behavior, synthetic RF/GB training and prediction, synthetic GWR/GWRC/kriging on a tiny raster, and checksummed release packaging. Tests write only temporary directories. `pytest` warnings can be disabled with `-q`. Use `SOCS_INPUT_ROOT=/path/to/extracted-data make test` to run the original-data checks without placing raw folders in the repository root.
 
 ## Differences from the article and known limits
 
@@ -149,8 +211,8 @@ dist/                                 release archives and release manifest (ign
 
 ## GitHub and Zenodo
 
-The code workflow is published at **https://github.com/ccarbajal16/soc-stocks-andean-basins** on the `main` branch. The archived software release has DOI **https://doi.org/10.5281/zenodo.25804941**. The version 1.0.0 dataset has DOI **https://doi.org/10.5281/zenodo.25803315**.
+The code workflow is developed at **https://github.com/ccarbajal16/soc-stocks-andean-basins**. The archived software **v1.0.0** has DOI **https://doi.org/10.5281/zenodo.25804941**. The version 1.0.0 dataset has DOI **https://doi.org/10.5281/zenodo.25803315**.
 
-Raw inputs, derived tables, outputs, environments and release archives remain outside Git. To recreate release artifacts from a clean commit where raw inputs are available, run `make release`; this writes the checksummed code and data archives and updates `dist/release-v1.0.0.json`. To archive the software through Zenodo's GitHub integration, connect the repository, create a GitHub release tied to the tested commit, and then add the assigned software DOI to `CITATION.cff` and `.zenodo.json`. Cite the archived software DOI, the archived data DOI and the article together.
+Raw inputs, derived tables, outputs, environments and release archives remain outside Git. For a clean committed v1.0.1 checkout, run `python scripts/workflow.py release-code` (or `make release` on Linux) to create only the checksummed code archive and release manifest. The 1.0.0 data archive is reused, not repackaged. After native tests pass, create a new GitHub software release and let Zenodo assign its own DOI; never assign the current code the archived v1.0.0 DOI. Cite the exact software version used, the archived data DOI and the article together.
 
 Environment and dependency details are in `requirements.lock.txt`, `environment/r-environment.yml`, `environment/r-packages.csv`, and `reproducibility/audit.md`.
