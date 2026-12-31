@@ -19,18 +19,14 @@ BLAS, GDAL, GEOS and PROJ can differ, so do not assume bit-for-bit identical map
 The portable route installs Python from the pinned requirements (Intel macOS uses a
 compatible pyproj version) and native R packages from CRAN, recording the actual R versions.
 
-| Target | Python 3.12 dependency preflight | Native execution status |
+| Target | Python 3.12 dependency preflight | Native execution status (initial CI) |
 |---|---|---|
-| Linux x86-64 | Installed and tested | Reference platform; synthetic Python tests passed |
-| Windows x86-64 | Binary packages resolve | Native tests pending |
-| macOS 14+ Apple Silicon | Binary packages resolve | Native tests pending |
-| macOS 14+ Intel | Binary packages resolve with pyproj 3.7.2 | Native tests pending |
+| Linux x86-64 | Installed and tested | Synthetic Python and R checks passed |
+| Windows x86-64 | Installed and tested | Synthetic Python and R checks passed |
+| macOS 14+ Apple Silicon | Binary packages resolve | R checks passed; Python job cancelled before runner allocation |
+| macOS 14+ Intel | Installed and tested with pyproj 3.7.2 | Synthetic Python and R checks passed |
 
-The [cross-platform workflow](.github/workflows/cross-platform.yml) is intended to
-test installation and synthetic Python/R computations on the four runner targets.
-Green synthetic tests do not establish full real-data raster completion. Other
-platforms and architectures are not currently covered; see the runner results
-before claiming support for a specific OS.
+The [initial CI run](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/runs/52876338870) completed seven of eight native checks. The [cross-platform workflow](.github/workflows/cross-platform.yml) now uses one runner per OS for both Python and R to reduce runner contention; see the [latest results](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml). Independent Linux and Windows jobs also check preparation and input integrity with the exact versioned Zenodo archive. Green synthetic or input-integrity checks do not establish full real-data raster completion. Other platforms and architectures are not currently covered.
 
 ## Using the data archive from Zenodo
 

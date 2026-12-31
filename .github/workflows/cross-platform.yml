@@ -1,24 +1,24 @@
 name: Cross-platform reproducibility checks
 on:
   push:
-    branches: [main, "review/**"]
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
       real_data:
         type: boolean
-        description: Download the 309.6 MB Zenodo data archive for Python input checks
+        description: Download the 309.6 MB versioned Zenodo data archive for Python input checks
         default: false
 permissions:
   contents: read
 jobs:
-  python:
+  native:
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-2025, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -28,25 +28,6 @@ jobs:
         run: python scripts/workflow.py setup-python
       - name: Synthetic Python and integrity tests
         run: python scripts/workflow.py test-python
-      - name: Download and verify versioned real data
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.real_data }}
-        run: |
-          python -c "import urllib.request; urllib.request.urlretrieve('https://zenodo.org/records/25803315/files/socs-andean-basins-v1.0.0-data.tar.gz?download=1', 'socs-data.tar.gz')"
-          python scripts/workflow.py extract-data --archive socs-data.tar.gz
-          python scripts/workflow.py prepare
-          python scripts/workflow.py test-python
-  r:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, windows-2025, macos-15, macos-15-intel]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: release
@@ -60,3 +41,26 @@ jobs:
         run: python scripts/workflow.py setup-r
       - name: Synthetic GWR/GWRC and residual-kriging checks
         run: python scripts/workflow.py test-r
+  real-data:
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.real_data) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies using the portable entry point
+        run: python scripts/workflow.py setup-python
+      - name: Download and verify versioned real data
+        run: |
+          python -c "import urllib.request; urllib.request.urlretrieve('https://zenodo.org/records/25803315/files/socs-andean-basins-v1.0.0-data.tar.gz?download=1', 'socs-data.tar.gz')"
+          python scripts/workflow.py extract-data --archive socs-data.tar.gz
+      - name: Prepare both basins and run original-data tests
+        run: |
+          python scripts/workflow.py prepare
+          python scripts/workflow.py test-python
