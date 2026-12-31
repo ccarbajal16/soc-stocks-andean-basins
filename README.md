@@ -19,14 +19,14 @@ BLAS, GDAL, GEOS and PROJ can differ, so do not assume bit-for-bit identical map
 The portable route installs Python from the pinned requirements (Intel macOS uses a
 compatible pyproj version) and native R packages from CRAN, recording the actual R versions.
 
-| Target | Python 3.12 dependency preflight | Native execution status (initial CI) |
-|---|---|---|
-| Linux x86-64 | Installed and tested | Synthetic Python and R checks passed |
-| Windows x86-64 | Installed and tested | Synthetic Python and R checks passed |
-| macOS 14+ Apple Silicon | Binary packages resolve | R checks passed; Python job cancelled before runner allocation |
-| macOS 14+ Intel | Installed and tested with pyproj 3.7.2 | Synthetic Python and R checks passed |
+| Native runner | Python 3.12 synthetic tests | R synthetic spatial tests | Original Zenodo data checks |
+|---|---|---|---|
+| Ubuntu 24.04 x86-64 | 14 passed | Passed | 17 passed |
+| Windows Server 2025 x86-64 | 14 passed | Passed | 17 passed |
+| macOS 15 Apple Silicon | 14 passed | Passed | Not run |
+| macOS 15 Intel | 14 passed | Passed | Not run |
 
-The [initial CI run](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/runs/52876338870) completed seven of eight native checks. The [cross-platform workflow](.github/workflows/cross-platform.yml) now uses one runner per OS for both Python and R to reduce runner contention; see the [latest results](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml). Independent Linux and Windows jobs also check preparation and input integrity with the exact versioned Zenodo archive. Green synthetic or input-integrity checks do not establish full real-data raster completion. Other platforms and architectures are not currently covered.
+All six jobs in the [cross-platform CI run](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/runs/52881363246) passed for commit `02ebe8b`. On each native runner the three original-data Python tests are intentionally skipped when the archive is absent; the independent Linux and Windows jobs verify the exact Zenodo archive checksum and manifest, prepare both basins, and pass all 17 Python tests without skips. R checks include synthetic GWR, GWRC, residual kriging and overwrite protection. These results establish native installation and test execution on the listed targets, not full-scale raster or numerical reproduction on all operating systems. See the [latest workflow results](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml) for subsequent changes.
 
 ## Using the data archive from Zenodo
 
