@@ -2,7 +2,7 @@
   "upload_type": "software",
   "title": "Reproducible soil organic carbon stock modeling workflow for the Torobamba and Coata basins, Peru",
   "description": "Python and R workflow for reproducible soil organic carbon stock modeling in the Torobamba and Coata basins, Peru. The repository implements original soil-data validation, calculation of soil organic carbon stocks from organic carbon and bulk density, deterministic covariate extraction, Random Forest, Gradient Boosting, Geographically Weighted Regression, locally compensated GWR and residual kriging, with tests, environment locks, integrity checks and documentation. It is associated with the article “Spatial prediction of soil organic carbon stocks across contrasting Andean basins, Peru” (Geoderma Regional 43, 2025, e01026) and supplements the archived dataset at doi:10.5281/zenodo.25803315. Code is released under the MIT License.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Carbajal, Carlos"

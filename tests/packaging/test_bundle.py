@@ -44,7 +44,12 @@ def test_external_symlink_rejected(tmp_path):
     root.mkdir()
     outside = tmp_path / 'private.txt'
     outside.write_text('not part of dataset')
-    (root / 'escape').symlink_to(outside)
+    try:
+        (root / 'escape').symlink_to(outside)
+    except OSError as error:
+        if getattr(error, 'winerror', None) == 1314:
+            pytest.skip("Windows requires Developer Mode or symlink privilege")
+        raise
     with pytest.raises(ValueError):
         module().create_bundle(root, [Path('escape')], tmp_path/'bad.tar.gz')
     assert not (tmp_path/'bad.tar.gz').exists()

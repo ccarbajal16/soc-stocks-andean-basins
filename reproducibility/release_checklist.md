@@ -1,10 +1,9 @@
-# Release checklist
+# Release checklist — software v1.0.1
 
-- [x] MIT License selected for code and data; license included in LICENSE, CITATION.cff and .zenodo.json.
-- [ ] Author confirms permission to publish coordinates, sampled locality fields and supplied covariate layers.
-- [ ] Author documents which historical results, if any, are included as reference outputs rather than newly reproduced runs.
-- [ ] Full runs or explicitly scoped verified runs are recorded and the README does not overstate partial execution.
-- [ ] `make test` passes on the exact commit to release.
-- [ ] `make release` produces code and data archives on a clean commit and both hashes are retained.
-- [ ] Author creates the GitHub repository, Zenodo deposit and reserved DOI; none are created by this local implementation.
-- [ ] Replace DOI placeholders in .zenodo.json/CITATION.cff after the real DOI exists; never invent one.
+- [x] Keep the existing MIT license and software v1.0.0 Zenodo DOI as historical references.
+- [x] Continue using the versioned, unchanged v1.0.0 data archive (10.5281/zenodo.25803315).
+- [ ] Verify Python and R synthetic tests in the four native runner environments (Linux x64, Windows x64, macOS Apple Silicon and Intel).
+- [ ] Run the real-data checks with the archived input; record any unavailable paths, numerical differences or skipped tests.
+- [ ] Document exactly which runs passed; do not claim real-scale raster completion without actual execution.
+- [ ] Build the code-only archive on the exact clean release commit and record its SHA-256.
+- [ ] Publish a new GitHub software release only after review. Zenodo should archive it as a new version; use its assigned software DOI in the citation metadata, not the old v1.0.0 DOI.
