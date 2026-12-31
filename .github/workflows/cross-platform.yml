@@ -2,7 +2,13 @@ name: Cross-platform reproducibility checks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/readme/**'
   pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'docs/readme/**'
   workflow_dispatch:
     inputs:
       real_data:

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Reproducible soil organic carbon stock modeling in the Peruvian Andes</title>
+  <desc id="desc">Workflow schematic. Torobamba has 100 modeling samples and Coata has 96. Each basin provides 21 environmental covariates at 30 m. Python and R prepare inputs, fit RF, GB, GWR and GWRC with residual kriging, and export tables, GeoTIFFs and provenance.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183932"/><stop offset="1" stop-color="#234f47"/></linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#58766c"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="518" rx="22" fill="#f6f5ef" stroke="#cbd7ce" stroke-width="2"/>
+  <path d="M23 1H1177Q1199 1 1199 23V144H1V23Q1 1 23 1Z" fill="url(#header)"/>
+  <g fill="none" stroke="#78a89a" stroke-width="1.6" opacity=".33">
+    <path d="M846 1Q912 72 986 27T1115 40T1199 27"/><path d="M817 1Q900 93 986 49T1115 63T1199 50"/>
+    <path d="M789 1Q888 114 986 71T1115 86T1199 73"/><path d="M762 1Q876 135 986 93T1115 109T1199 96"/>
+    <path d="M735 1Q864 155 986 115T1115 132T1199 119"/>
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="42" y="40" font-size="18" font-weight="700" letter-spacing="3" fill="#d8c48c">DIGITAL SOIL MAPPING · PERU</text>
+    <text x="42" y="86" font-size="38" font-weight="750" fill="#fff">Soil organic carbon stocks</text>
+    <text x="42" y="120" font-size="23" fill="#dcebe4">Torobamba &amp; Coata · A reproducible Python + R workflow</text>
+    <rect x="1006" y="29" width="151" height="36" rx="18" fill="#f2d696"/>
+    <text x="1082" y="53" text-anchor="middle" font-size="19" font-weight="700" fill="#243b35">v1.0.1</text>
+    <g>
+      <rect x="36" y="182" width="342" height="283" rx="15" fill="#fff" stroke="#d4ded6" stroke-width="2"/>
+      <rect x="36" y="182" width="342" height="9" rx="4" fill="#527f6d"/>
+      <circle cx="64" cy="221" r="16" fill="#527f6d"/><text x="64" y="228" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">1</text>
+      <text x="90" y="228" font-size="24" font-weight="750" fill="#193a34">Study inputs</text>
+      <rect x="55" y="252" width="304" height="61" rx="9" fill="#e8f1ea"/>
+      <text x="68" y="278" font-size="19" font-weight="700" fill="#26493d">Torobamba</text>
+      <text x="68" y="299" font-size="16" fill="#526a60">EPSG:32718</text>
+      <text x="342" y="282" text-anchor="end" font-size="29" font-weight="750" fill="#315c4d">100</text>
+      <text x="342" y="301" text-anchor="end" font-size="15" fill="#526a60">samples</text>
+      <rect x="55" y="322" width="304" height="61" rx="9" fill="#f4ecdb"/>
+      <text x="68" y="348" font-size="19" font-weight="700" fill="#64502c">Coata</text>
+      <text x="68" y="369" font-size="16" fill="#746445">EPSG:32719</text>
+      <text x="342" y="352" text-anchor="end" font-size="29" font-weight="750" fill="#8f682f">96</text>
+      <text x="342" y="371" text-anchor="end" font-size="15" fill="#746445">samples</text>
+      <text x="55" y="415" font-size="20" font-weight="650" fill="#193a34">21 covariates per basin</text>
+      <text x="55" y="440" font-size="16" fill="#526a60">30 m raster grid · SOC + bulk density</text>
+    </g>
+    <path d="M384 322H414" stroke="#58766c" stroke-width="3" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="429" y="182" width="342" height="283" rx="15" fill="#fff" stroke="#d4ded6" stroke-width="2"/>
+      <rect x="429" y="182" width="342" height="9" rx="4" fill="#507e9d"/>
+      <circle cx="457" cy="221" r="16" fill="#507e9d"/><text x="457" y="228" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">2</text>
+      <text x="483" y="228" font-size="24" font-weight="750" fill="#193a34">Prepare &amp; model</text>
+      <text x="448" y="265" font-size="20" font-weight="650" fill="#193a34">Verify, align, calculate SOCS</text>
+      <text x="448" y="290" font-size="17" fill="#526a60">30 cm sampling depth · Mg/ha</text>
+      <rect x="448" y="314" width="304" height="53" rx="9" fill="#e5eef5"/>
+      <text x="460" y="335" font-size="16" font-weight="750" fill="#315e7b">PYTHON · MACHINE LEARNING</text>
+      <text x="460" y="357" font-size="16" font-weight="700" fill="#24465e">Random Forest · Gradient Boosting</text>
+      <rect x="448" y="376" width="304" height="71" rx="9" fill="#e8f1ea"/>
+      <text x="460" y="399" font-size="16" font-weight="750" fill="#315c4d">R · SPATIAL MODELING</text>
+      <text x="460" y="423" font-size="21" font-weight="650" fill="#244b3e">GWR · GWRC</text>
+      <text x="460" y="442" font-size="17" fill="#526a60">Residual kriging</text>
+    </g>
+    <path d="M777 322H807" stroke="#58766c" stroke-width="3" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="822" y="182" width="342" height="283" rx="15" fill="#fff" stroke="#d4ded6" stroke-width="2"/>
+      <rect x="822" y="182" width="342" height="9" rx="4" fill="#b48b46"/>
+      <circle cx="850" cy="221" r="16" fill="#b48b46"/><text x="850" y="228" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">3</text>
+      <text x="876" y="228" font-size="24" font-weight="750" fill="#193a34">Research outputs</text>
+      <g fill="none" stroke="#527f6d" stroke-width="2">
+        <rect x="842" y="254" width="37" height="36" rx="5"/><path d="M849 280L860 266L869 276L874 271"/>
+        <rect x="842" y="310" width="37" height="36" rx="5"/><path d="M850 320H871M850 328H871M850 336H864"/>
+        <rect x="842" y="366" width="37" height="36" rx="5"/><path d="M850 384L857 390L871 376"/>
+      </g>
+      <text x="894" y="270" font-size="21" font-weight="650" fill="#193a34">Prediction GeoTIFFs</text>
+      <text x="894" y="291" font-size="17" fill="#526a60">Boundary-masked rasters</text>
+      <text x="894" y="326" font-size="21" font-weight="650" fill="#193a34">Metrics &amp; diagnostics</text>
+      <text x="894" y="347" font-size="16" fill="#526a60">Tables, predictions, comparisons</text>
+      <text x="894" y="382" font-size="19" font-weight="650" fill="#193a34">Reproducible provenance</text>
+      <text x="894" y="403" font-size="17" fill="#526a60">Hashes, versions, manifests</text>
+      <text x="842" y="443" font-size="18" font-weight="650" fill="#64502c">Linux · Windows · macOS</text>
+    </g>
+    <text x="36" y="498" font-size="17" fill="#526a60">Workflow schematic · Not a geographic map or a prediction result</text>
+    <text x="1164" y="498" text-anchor="end" font-size="17" font-weight="650" fill="#526a60">Open research software · MIT</text>
+  </g>
+</svg>

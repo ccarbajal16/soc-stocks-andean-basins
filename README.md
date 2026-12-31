@@ -1,5 +1,14 @@
 # Soil organic carbon stock modeling in Andean basins
 
+[![Release v1.0.1](https://img.shields.io/badge/release-v1.0.1-2f6f55)](https://github.com/ccarbajal16/soc-stocks-andean-basins/releases/tag/v1.0.1)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25819740.svg)](https://doi.org/10.5281/zenodo.25819740)
+[![Cross-platform CI](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml/badge.svg?branch=main)](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+![Scientific workflow schematic showing sampling inputs from the Torobamba and Coata basins, Python and R modeling, and research outputs](docs/readme/workflow.svg)
+
+**[Quick start](#quick-start-native-windows-macos-and-linux)** · **[Original dataset](https://doi.org/10.5281/zenodo.25803315)** · **[Archived software v1.0.1](https://doi.org/10.5281/zenodo.25819740)** · **[Associated article](https://doi.org/10.1016/j.geodrs.2025.e01026)**
+
 Reproducible Python and R workflow for the Torobamba and Coata modeling data associated with *Spatial prediction of soil organic carbon stocks across contrasting Andean basins, Peru* (Geoderma Regional 43, 2025, e01026; doi:10.1016/j.geodrs.2025.e01026).
 
 **Status:** the repository is a fresh, versioned implementation from the supplied inputs. It computes stocks from measured organic carbon and bulk density, prepares deterministic covariate tables, runs the historical Random Forest (RF), Gradient Boosting (GB), Geographically Weighted Regression (GWR), locally compensated GWRC, and residual-kriging workflows, and writes isolated outputs with machine-readable provenance. The original research files are never modified.
@@ -26,7 +35,7 @@ compatible pyproj version) and native R packages from CRAN, recording the actual
 | macOS 15 Apple Silicon | 14 passed | Passed | Not run |
 | macOS 15 Intel | 14 passed | Passed | Not run |
 
-All six jobs in the [cross-platform CI run](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/runs/52881363246) passed for commit `02ebe8b`. On each native runner the three original-data Python tests are intentionally skipped when the archive is absent; the independent Linux and Windows jobs verify the exact Zenodo archive checksum and manifest, prepare both basins, and pass all 17 Python tests without skips. R checks include synthetic GWR, GWRC, residual kriging and overwrite protection. These results establish native installation and test execution on the listed targets, not full-scale raster or numerical reproduction on all operating systems. See the [latest workflow results](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml) for subsequent changes.
+All six jobs in the [cross-platform CI run](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/runs/52881363246) passed for commit `02ebe8b`. On each native runner the three original-data Python tests are intentionally skipped when the archive is absent; the independent Linux and Windows jobs verify the exact Zenodo archive checksum and manifest, prepare both basins, and pass all 17 Python tests without skips. R checks include synthetic GWR, GWRC, residual kriging and overwrite protection. These results establish native installation and test execution on the listed targets, not full-scale raster or numerical reproduction on all operating systems. See the [latest workflow results](https://github.com/ccarbajal16/soc-stocks-andean-basins/actions/workflows/cross-platform.yml) for subsequent changes. Documentation-only changes to `README.md` or `docs/readme/` do not trigger this workflow; source code, dependencies, tests, and workflow changes still do. Manual workflow runs remain available.
 
 ## Using the data archive from Zenodo
 
@@ -34,8 +43,7 @@ Raw data and large raster inputs are intentionally absent from Git. Download
 **[socs-andean-basins-v1.0.0-data.tar.gz (309.6 MB)](https://doi.org/10.5281/zenodo.25803315)**
 from the public versioned dataset record. The historical
 [software v1.0.0](https://doi.org/10.5281/zenodo.25804941) is archived separately.
-Version 1.0.1 uses the same unmodified data archive. A separate new software DOI
-will be assigned only after a new release is archived.
+The [software v1.0.1](https://doi.org/10.5281/zenodo.25819740) is now archived and uses the same unmodified v1.0.0 data archive.
 
 SHA-256: `f1bb6215732cd8443abea172b988b12a549ea45e6710aab419318644a73e71ac`.
 
@@ -211,8 +219,16 @@ dist/                                 release archives and release manifest (ign
 
 ## GitHub and Zenodo
 
-The code workflow is developed at **https://github.com/ccarbajal16/soc-stocks-andean-basins**. The archived software **v1.0.0** has DOI **https://doi.org/10.5281/zenodo.25804941**. The version 1.0.0 dataset has DOI **https://doi.org/10.5281/zenodo.25803315**.
+The code workflow is developed at [GitHub](https://github.com/ccarbajal16/soc-stocks-andean-basins). Cite the exact archived software version used, the unchanged dataset, and the associated article.
 
-Raw inputs, derived tables, outputs, environments and release archives remain outside Git. For a clean committed v1.0.1 checkout, run `python scripts/workflow.py release-code` (or `make release` on Linux) to create only the checksummed code archive and release manifest. The 1.0.0 data archive is reused, not repackaged. After native tests pass, create a new GitHub software release and let Zenodo assign its own DOI; never assign the current code the archived v1.0.0 DOI. Cite the exact software version used, the archived data DOI and the article together.
+| Research object | Persistent DOI |
+|---|---|
+| Software v1.0.1 (multiplatform) | [10.5281/zenodo.25819740](https://doi.org/10.5281/zenodo.25819740) |
+| Software v1.0.0 (historical) | [10.5281/zenodo.25804941](https://doi.org/10.5281/zenodo.25804941) |
+| All software versions (concept DOI) | [10.5281/zenodo.25804940](https://doi.org/10.5281/zenodo.25804940) |
+| Original dataset v1.0.0 | [10.5281/zenodo.25803315](https://doi.org/10.5281/zenodo.25803315) |
+| Associated article (Geoderma Regional) | [10.1016/j.geodrs.2025.e01026](https://doi.org/10.1016/j.geodrs.2025.e01026) |
+
+Raw inputs, derived tables, outputs, environments and release archives remain outside Git. For a clean committed v1.0.1 checkout, run `python scripts/workflow.py release-code` (or `make release` on Linux) to create only the checksummed code archive and release manifest. The 1.0.0 data archive is reused, not repackaged. The published [v1.0.1 release](https://github.com/ccarbajal16/soc-stocks-andean-basins/releases/tag/v1.0.1) and its Zenodo archive refer to the same tested code commit. Documentation updates on `main` do not change that archived release.
 
 Environment and dependency details are in `requirements.lock.txt`, `environment/r-environment.yml`, `environment/r-packages.csv`, and `reproducibility/audit.md`.
